@@ -1,5 +1,8 @@
+/**
+ * A program for generating random numbers.
+ * The functionality allows you to select the number of generated numbers, as well as a range of numbers.
+ */
 void main() {
-
     System.out.print("Сколько чисел нужно сгенерировать? ");
     Scanner input = new Scanner(System.in);
     int quantityOfGeneratedNumbers = input.nextInt();
