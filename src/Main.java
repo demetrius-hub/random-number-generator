@@ -13,6 +13,7 @@ void main() {
     System.out.print("До: ");
     int before = input.nextInt();
 
+    int[] checkingNums;
     System.out.println();
     System.out.println("Результат: ");
     for (int i = 0; i < quantityOfGeneratedNumbers; i++) {
