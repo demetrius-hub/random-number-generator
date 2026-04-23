@@ -14,16 +14,30 @@ void main() {
     System.out.print("До: ");
     int before = input.nextInt();
 
+    // Getting the required number of different time intervals to generate random numbers on a timer
     System.out.print("Промежуток времени для генерации (в минутах): ");
     long timeInterval = (input.nextLong() * 1000) * 60;
-    long delayMs = timeInterval / quantityOfGeneratedNumbers;
+    long initialLengthOfOneSegment = timeInterval / quantityOfGeneratedNumbers;
+    long[] delayMs = new long[quantityOfGeneratedNumbers];
+    Random random = new Random();
+    for (int i = 0; i < quantityOfGeneratedNumbers; i++) {
+        long randomTimer = random.nextLong(1, initialLengthOfOneSegment);
+        delayMs[i] = randomTimer;
+    }
 
     System.out.println();
     System.out.println("Результат: ");
 
-    Random random = new Random();
     int[] checkingNums = new int[quantityOfGeneratedNumbers];
     for (int i = 0; i < quantityOfGeneratedNumbers; i++) {
+
+        // Delay in generating random numbers by timer
+        try {
+            Thread.sleep(delayMs[i]);
+        } catch (InterruptedException e) {
+            System.err.println("Поток был прерван: " + e.getMessage());
+        }
+
         checkingNums[i] = random.nextInt(from, before);
 
         // Checking the generated numbers for a match
@@ -37,12 +51,6 @@ void main() {
         }
 
         System.out.print(checkingNums[i] + " ");
-
-        try {
-            Thread.sleep(delayMs);
-        } catch (InterruptedException e) {
-            System.err.println("Поток был прерван: " + e.getMessage());
-        }
     }
 
     System.out.println();
