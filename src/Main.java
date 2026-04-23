@@ -13,13 +13,25 @@ void main() {
     System.out.print("До: ");
     int before = input.nextInt();
 
-    int[] checkingNums;
     System.out.println();
     System.out.println("Результат: ");
+
+    Random random = new Random();
+    int[] checkingNums = new int[quantityOfGeneratedNumbers];
     for (int i = 0; i < quantityOfGeneratedNumbers; i++) {
-        Random random = new Random();
-        int randomNum = random.nextInt(from, before);
-        System.out.print(randomNum + " ");
+        checkingNums[i] = random.nextInt(from, before);
+
+        // Checking the generated numbers for a match
+        if (i > 0) {
+            for (int q = 0; q < i; q++) {
+                if (checkingNums[i] == checkingNums[q]) {
+                    checkingNums[i] = random.nextInt(from, before);
+                    q = 0;
+                }
+            }
+        }
+
+        System.out.print(checkingNums[i] + " ");
     }
     System.out.println();
 }
