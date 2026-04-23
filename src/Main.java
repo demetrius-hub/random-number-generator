@@ -20,10 +20,8 @@ void main() {
     long initialLengthOfOneSegment = timeInterval / quantityOfGeneratedNumbers;
     long[] delayMs = new long[quantityOfGeneratedNumbers];
     Random random = new Random();
-    for (int i = 0; i < quantityOfGeneratedNumbers; i++) {
-        long randomTimer = random.nextLong(1, initialLengthOfOneSegment);
-        delayMs[i] = randomTimer;
-    }
+    for (int i = 0; i < quantityOfGeneratedNumbers; i++)
+        delayMs[i] = random.nextLong(1, initialLengthOfOneSegment);
 
     System.out.println();
     System.out.println("Результат: ");
