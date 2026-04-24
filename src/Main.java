@@ -30,7 +30,7 @@ void main() {
 
     System.out.println("\nРезультат: ");
 
-    int[] outNums = new int[quantityOfGeneratedNumbers];
+    int[] outputOfNumbers = new int[quantityOfGeneratedNumbers];
     for (int i = 0; i < quantityOfGeneratedNumbers; i++) {
 
         // Delay for generating random numbers by timer
@@ -40,19 +40,19 @@ void main() {
             System.err.println("Поток был прерван: " + e.getMessage());
         }
 
-        outNums[i] = random.nextInt(from, before);
+        outputOfNumbers[i] = random.nextInt(from, before);
 
         // Checking the generated numbers for a match
         if (i > 0) {
             for (int q = 0; q < i; q++) {
-                if (outNums[i] == outNums[q]) {
-                    outNums[i] = random.nextInt(from, before);
+                if (outputOfNumbers[i] == outputOfNumbers[q]) {
+                    outputOfNumbers[i] = random.nextInt(from, before);
                     q = 0;
                 }
             }
         }
 
-        System.out.print(outNums[i] + " ");
+        System.out.print(outputOfNumbers[i] + " ");
     }
 
     System.out.println();
