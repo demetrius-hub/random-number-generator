@@ -7,16 +7,16 @@ void main() {
         var userInput = new Scanner(System.in);
 
         System.out.print("\nСколько чисел нужно сгенерировать? ");
-        var quantityOfGeneratedNumbers = userInput.nextInt();
+        int quantityOfGeneratedNumbers = userInput.nextInt();
 
         System.out.print("От: ");
-        var from = userInput.nextInt();
+        int from = userInput.nextInt();
 
         System.out.print("До: ");
-        var before = userInput.nextInt();
+        int before = userInput.nextInt();
 
         System.out.print("Промежуток времени для генерации (в минутах): ");
-        var timeInterval = (userInput.nextLong() * 1000) * 60;
+        long timeInterval = (userInput.nextLong() * 1000) * 60;
 
         userInput.close();
 
