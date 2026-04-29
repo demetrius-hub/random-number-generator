@@ -62,7 +62,7 @@ void main() {
         userInput.nextLine(); // Absorbing a newline character
         String select = userInput.nextLine();
 
-        if (select.equals("n"))
+        if (select.equals("n") || select.equals("N"))
             isRun = false;
 
     } while(isRun);
