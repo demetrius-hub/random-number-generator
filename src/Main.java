@@ -25,8 +25,12 @@ void main() {
         long initialLengthOfOneSegment = timeInterval / quantityOfGeneratedNumbers;
         long[] delaysMs = new long[quantityOfGeneratedNumbers];
         var random = new Random();
-        for (int i = 0; i < quantityOfGeneratedNumbers; i++)
-            delaysMs[i] = random.nextLong(1, initialLengthOfOneSegment);
+        for (int i = 0; i < quantityOfGeneratedNumbers; i++) {
+            if (timeInterval > 0)
+                delaysMs[i] = random.nextLong(1, initialLengthOfOneSegment);
+            else
+                delaysMs[i] = 0;
+        }
 
         System.out.println("\nИдёт генерация чисел. Пожалуйста, ожидайте...");
 
