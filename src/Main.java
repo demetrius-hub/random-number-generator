@@ -34,6 +34,9 @@ void main() {
 
         System.out.println("\nИдёт генерация чисел. Пожалуйста, ожидайте...");
 
+        LoopThread thread = new LoopThread(timeInterval);
+        thread.start();
+
         int[] outputOfNumbers = new int[quantityOfGeneratedNumbers];
         for (int i = 0; i < quantityOfGeneratedNumbers; i++) {
 
