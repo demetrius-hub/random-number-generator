@@ -18,7 +18,7 @@ void main() {
         System.out.print("До: ");
         int before = userInput.nextInt();
 
-        System.out.print("Промежуток времени для генерации (в минутах): ");
+        System.out.print("Максимальный промежуток времени для генерации (в минутах): ");
         long timeInterval = (userInput.nextLong() * 1000) * 60;
 
         // Getting the required number of different time intervals to generate random numbers on a timer
