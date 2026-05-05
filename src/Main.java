@@ -68,5 +68,5 @@ void main() {
 
     } while(runProgram.isBlank());
 
-    System.out.println("\nПрограмма завершила свою работу.");
+    System.out.println("\nПрограмма завершила свою работу!");
 }
