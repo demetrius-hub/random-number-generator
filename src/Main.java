@@ -15,15 +15,31 @@ void main() {
             userInput.nextLine();
         }
         int quantityOfGeneratedNumbers = userInput.nextInt();
+        userInput.nextLine();
 
         System.out.print("От: ");
+        while (!userInput.hasNextInt()) {
+            IO.println("Неверный ввод! Пожалуйста, введите целое число.");
+            userInput.nextLine();
+        }
         int from = userInput.nextInt();
+        userInput.nextLine();
 
         System.out.print("До: ");
+        while (!userInput.hasNextInt()) {
+            IO.println("Неверный ввод! Пожалуйста, введите целое число.");
+            userInput.nextLine();
+        }
         int before = userInput.nextInt();
+        userInput.nextLine();
 
         System.out.print("Промежуток времени для генерации (в минутах): ");
+        while (!userInput.hasNextInt()) {
+            IO.println("Неверный ввод! Пожалуйста, введите целое число.");
+            userInput.nextLine();
+        }
         long timeInterval = (userInput.nextLong() * 1000) * 60;
+        userInput.nextLine();
 
         // Getting the required number of different time intervals to generate random numbers on a timer
         long initialLengthOfOneSegment = timeInterval / quantityOfGeneratedNumbers;
