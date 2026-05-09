@@ -34,12 +34,11 @@ void main() {
         userInput.nextLine();
 
         System.out.print("Промежуток времени для генерации (в минутах): ");
-        while (!userInput.hasNextInt()) {
+        while (!userInput.hasNextLong()) {
             IO.println("Неверный ввод! Пожалуйста, введите целое число.");
             userInput.nextLine();
         }
         long timeInterval = (userInput.nextLong() * 1000) * 60;
-        userInput.nextLine();
 
         // Getting the required number of different time intervals to generate random numbers on a timer
         long initialLengthOfOneSegment = timeInterval / quantityOfGeneratedNumbers;
