@@ -10,6 +10,10 @@ void main() {
         var userInput = new Scanner(System.in);
 
         System.out.print("\nСколько чисел нужно сгенерировать? ");
+        while (!userInput.hasNextInt()) {
+            IO.println("Неверный ввод! Пожалуйста, введите целое число.");
+            userInput.nextLine();
+        }
         int quantityOfGeneratedNumbers = userInput.nextInt();
 
         System.out.print("От: ");
