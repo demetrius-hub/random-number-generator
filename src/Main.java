@@ -10,16 +10,64 @@ void main() {
         var userInput = new Scanner(System.in);
 
         System.out.print("\nСколько чисел нужно сгенерировать? ");
+        while (!userInput.hasNextInt()) {
+            IO.println("Неверный ввод! Пожалуйста, введите целое число.");
+            userInput.nextLine();
+        }
         int quantityOfGeneratedNumbers = userInput.nextInt();
+        if (quantityOfGeneratedNumbers < 0)
+            quantityOfGeneratedNumbers *= -1;
+        if (quantityOfGeneratedNumbers == 0) {
+            quantityOfGeneratedNumbers = 1;
+            IO.println("Кол-во чисел должно быть больше 0. Установлено 1 число для генерации.");
+        }
+        userInput.nextLine();
 
         System.out.print("От: ");
+        while (!userInput.hasNextInt()) {
+            IO.println("Неверный ввод! Пожалуйста, введите целое число.");
+            userInput.nextLine();
+        }
         int from = userInput.nextInt();
+        if (from < 0)
+            from *= -1;
+        if (from == 0) {
+            from = 1;
+            IO.println("Число должно быть больше 0. Установлено значение 1.");
+        }
+        userInput.nextLine();
 
         System.out.print("До: ");
+        while (!userInput.hasNextInt()) {
+            IO.println("Неверный ввод! Пожалуйста, введите целое число.");
+            userInput.nextLine();
+        }
         int before = userInput.nextInt();
+        if (before < 0)
+            before *= -1;
+        if (before == 0 || before == 1) {
+            before = 2;
+            IO.println("Минимально число должно быть не меньше 2. Установлено значение 2.");
+        }
+        if (before < quantityOfGeneratedNumbers) {
+            IO.println("Конечный диапазон генерации чисел не должен быть меньше кол-ва генерируемых чисел.");
+            IO.println("Установлено значение " + quantityOfGeneratedNumbers + ".");
+            before = quantityOfGeneratedNumbers;
+        }
+        userInput.nextLine();
 
         System.out.print("Промежуток времени для генерации (в минутах): ");
-        long timeInterval = (userInput.nextLong() * 1000) * 60;
+        while (!userInput.hasNextLong()) {
+            IO.println("Неверный ввод! Пожалуйста, введите целое число.");
+            userInput.nextLine();
+        }
+        long timeInterval = userInput.nextLong();
+        if (timeInterval < 0) {
+            timeInterval = ((timeInterval * (-1)) * 1000) * 60;
+        }
+        else {
+            timeInterval = (timeInterval * 1000) * 60;
+        }
 
         // Getting the required number of different time intervals to generate random numbers on a timer
         long initialLengthOfOneSegment = timeInterval / quantityOfGeneratedNumbers;
@@ -33,9 +81,6 @@ void main() {
         }
 
         System.out.println("\nИдёт генерация чисел. Пожалуйста, ожидайте...");
-
-        LoopThread thread = new LoopThread(timeInterval);
-        thread.start();
 
         int[] outputOfNumbers = new int[quantityOfGeneratedNumbers];
         for (int i = 0; i < quantityOfGeneratedNumbers; i++) {
