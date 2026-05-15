@@ -101,7 +101,7 @@ void main() throws InterruptedException, UnsupportedAudioFileException, LineUnav
             }
 
             System.out.print(outputOfNumbers[i] + " ");
-            PlayingSounds.play("tapping");
+            PlayingSounds.play("pressing_key");
 
         }
 
