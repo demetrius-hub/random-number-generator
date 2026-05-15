@@ -101,11 +101,13 @@ void main() throws InterruptedException, UnsupportedAudioFileException, LineUnav
             }
 
             System.out.print(outputOfNumbers[i] + " ");
-            PlayingSounds.play("pressing_key");
-
+            if (timeInterval != 0)
+                PlayingSounds.play("pressing_key");
         }
 
         IO.println();
+        if (timeInterval != 0)
+            PlayingSounds.play("finish");
 
         System.out.println("\nНажмите \"Enter\", чтобы повторить или введите \"N\", чтобы завершить программу.");
         userInput.nextLine(); // Absorbing a newline character
