@@ -10,7 +10,7 @@ public class RecordingTheResult {
         writer.write("==========================\n");
 
         var currentDate = new Date();
-        var formatDate = new SimpleDateFormat("dd.MM.yyyy");
+        var formatDate = new SimpleDateFormat("dd.MM.yyyy в HH:mm:ss");
         String outDate = formatDate.format(currentDate);
         writer.write(outDate + "\n");
 
