@@ -6,7 +6,9 @@ import java.util.Date;
 public class RecordingTheResult {
     public static void writeTheResultToFile(int[] getArr) throws IOException
     {
-        FileWriter writer = new FileWriter("C:\\Users\\mi13scusi\\Documents\\randomNums.txt", true);
+        String windowsUsername = System.getProperty("user.name");
+
+        FileWriter writer = new FileWriter("C:\\Users\\" + windowsUsername + "\\Documents\\randomNums.txt", true);
         writer.write("==========================\n");
 
         var currentDate = new Date();
