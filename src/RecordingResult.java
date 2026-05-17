@@ -3,7 +3,7 @@ import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
-public class RecordingTheResult {
+public class RecordingResult {
     public static void writeTheResultToFile(int[] getArr) throws IOException
     {
         String windowsUsername = System.getProperty("user.name");
