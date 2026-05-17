@@ -12,8 +12,9 @@ public class RecordingTheResult {
         var currentDate = new Date();
         var formatDate = new SimpleDateFormat("dd.MM.yyyy в HH:mm:ss");
         String outDate = formatDate.format(currentDate);
-        writer.write(outDate + "\n");
+        writer.write(outDate + "\n\n");
 
+        writer.write("Результат: ");
         for (int delayArr : getArr)
             writer.write(delayArr + " ");
         writer.write("\n");
