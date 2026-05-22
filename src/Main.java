@@ -62,20 +62,15 @@ void main() throws InterruptedException, UnsupportedAudioFileException, LineUnav
             userInput.nextLine();
         }
         long timeInterval = userInput.nextLong();
-        if (timeInterval < 0) {
-            timeInterval = ((timeInterval * (-1)) * 1000) * 60;
-        }
-        else {
-            timeInterval = (timeInterval * 1000) * 60;
-        }
+        if (timeInterval < 0)
+            timeInterval *= -1;
 
         // Getting the required number of different time intervals to generate random numbers on a timer
-        long initialLengthOfOneSegment = timeInterval / quantityOfGeneratedNumbers;
         long[] delaysMs = new long[quantityOfGeneratedNumbers];
         var random = new Random();
         for (int i = 0; i < quantityOfGeneratedNumbers; i++) {
             if (timeInterval > 0)
-                delaysMs[i] = random.nextLong(1, initialLengthOfOneSegment);
+                delaysMs[i] = random.nextLong(1, 60000);
             else
                 delaysMs[i] = 0;
         }
