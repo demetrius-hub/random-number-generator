@@ -109,6 +109,7 @@ void main() throws InterruptedException, UnsupportedAudioFileException, LineUnav
         if (timeInterval != 0) {
             PlayingSounds.play("finish");
         }
+        Arrays.sort(outputOfNumbers);
         RecordingResult.writeTheResultToFile(outputOfNumbers);
 
         System.out.println("\nНажмите \"Enter\", чтобы повторить или введите \"N\", чтобы завершить программу.");
