@@ -95,7 +95,7 @@ void main() throws InterruptedException, UnsupportedAudioFileException, LineUnav
                 for (int q = 0; q < i; q++) {
                     if (outputOfNumbers[i] == outputOfNumbers[q]) {
                         outputOfNumbers[i] = random.nextInt(from, before);
-                        q = 0;
+                        q = -1;
                     }
                 }
             }
