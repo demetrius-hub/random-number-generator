@@ -95,17 +95,22 @@ void main() throws InterruptedException, UnsupportedAudioFileException, LineUnav
                 for (int q = 0; q < i; q++) {
                     if (outputOfNumbers[i] == outputOfNumbers[q]) {
                         outputOfNumbers[i] = random.nextInt(from, before);
-                        q = 0;
+                        q = -1;
                     }
                 }
             }
 
             System.out.print(outputOfNumbers[i] + " ");
-            PlayingSounds.play("pressing_key");
-
+            if (timeInterval != 0)
+                PlayingSounds.play("pressing_key");
         }
 
         IO.println();
+        if (timeInterval != 0) {
+            PlayingSounds.play("finish");
+        }
+        Arrays.sort(outputOfNumbers);
+        RecordingResult.writeTheResultToFile(outputOfNumbers);
 
         System.out.println("\nНажмите \"Enter\", чтобы повторить или введите \"N\", чтобы завершить программу.");
         userInput.nextLine(); // Absorbing a newline character
