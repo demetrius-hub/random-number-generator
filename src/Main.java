@@ -9,7 +9,7 @@ void main() throws InterruptedException, UnsupportedAudioFileException, LineUnav
     do {
         var userInput = new Scanner(System.in);
 
-        System.out.print("\nСколько чисел нужно сгенерировать? ");
+        IO.print("\nСколько чисел нужно сгенерировать? ");
         while (!userInput.hasNextInt()) {
             IO.println("Неверный ввод! Пожалуйста, введите целое число.");
             userInput.nextLine();
@@ -23,7 +23,7 @@ void main() throws InterruptedException, UnsupportedAudioFileException, LineUnav
         }
         userInput.nextLine();
 
-        System.out.print("От: ");
+        IO.print("От: ");
         while (!userInput.hasNextInt()) {
             IO.println("Неверный ввод! Пожалуйста, введите целое число.");
             userInput.nextLine();
@@ -37,7 +37,7 @@ void main() throws InterruptedException, UnsupportedAudioFileException, LineUnav
         }
         userInput.nextLine();
 
-        System.out.print("До: ");
+        IO.print("До: ");
         while (!userInput.hasNextInt()) {
             IO.println("Неверный ввод! Пожалуйста, введите целое число.");
             userInput.nextLine();
@@ -56,7 +56,7 @@ void main() throws InterruptedException, UnsupportedAudioFileException, LineUnav
         }
         userInput.nextLine();
 
-        System.out.print("Промежуток времени для генерации (в минутах): ");
+        IO.print("Промежуток времени для генерации (в минутах): ");
         while (!userInput.hasNextLong()) {
             IO.println("Неверный ввод! Пожалуйста, введите целое число.");
             userInput.nextLine();
@@ -80,7 +80,7 @@ void main() throws InterruptedException, UnsupportedAudioFileException, LineUnav
                 delaysMs[i] = 0;
         }
 
-        System.out.println("\nИдёт генерация чисел. Пожалуйста, ожидайте...");
+        IO.println("\nИдёт генерация чисел. Пожалуйста, ожидайте...");
 
         int[] outputOfNumbers = new int[quantityOfGeneratedNumbers];
         for (int i = 0; i < quantityOfGeneratedNumbers; i++) {
@@ -100,7 +100,7 @@ void main() throws InterruptedException, UnsupportedAudioFileException, LineUnav
                 }
             }
 
-            System.out.print(outputOfNumbers[i] + " ");
+            IO.print(outputOfNumbers[i] + " ");
             if (timeInterval != 0)
                 PlayingSounds.play("pressing_key");
         }
@@ -112,11 +112,11 @@ void main() throws InterruptedException, UnsupportedAudioFileException, LineUnav
         Arrays.sort(outputOfNumbers);
         RecordingResult.writeTheResultToFile(outputOfNumbers);
 
-        System.out.println("\nНажмите \"Enter\", чтобы повторить или введите \"N\", чтобы завершить программу.");
+        IO.println("\nНажмите \"Enter\", чтобы повторить или введите \"N\", чтобы завершить программу.");
         userInput.nextLine(); // Absorbing a newline character
         runProgram = userInput.nextLine();
 
     } while(runProgram.isBlank());
 
-    System.out.println("\nПрограмма завершила свою работу.");
+    IO.println("\nПрограмма завершила свою работу.");
 }
