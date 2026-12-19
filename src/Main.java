@@ -57,7 +57,7 @@ void main() throws InterruptedException, UnsupportedAudioFileException, LineUnav
         }
         userInput.nextLine();
 
-        IO.print("Промежуток времени для генерации (в минутах): ");
+        IO.print("Максимальное время для генерации (в минутах): ");
         while (!userInput.hasNextLong()) {
             IO.println("Неверный ввод! Пожалуйста, введите целое число.");
             userInput.nextLine();
