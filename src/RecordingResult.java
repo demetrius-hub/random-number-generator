@@ -8,7 +8,7 @@ public class RecordingResult {
     {
         String windowsUsername = System.getProperty("user.name");
 
-        FileWriter writer = new FileWriter("C:\\Users\\" + windowsUsername + "\\Documents\\randomNums.txt", true);
+        var writer = new FileWriter("C:\\Users\\" + windowsUsername + "\\Documents\\СлучайныеЧисла.txt", true);
         writer.write("==========================\n");
 
         var currentDate = new Date();
